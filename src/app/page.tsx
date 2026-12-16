@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import dynamic from 'next/dynamic'
 import { useToast } from '@/hooks/use-toast'
 import { LoginForm } from '@/components/dashboard/login-form'
 import { SecurityQuestion } from '@/components/dashboard/security-question'
@@ -9,16 +10,25 @@ import { Overview } from '@/components/dashboard/overview'
 import { RecentTransactions } from '@/components/dashboard/recent-transactions'
 import { DepositForm } from '@/components/dashboard/deposit-form'
 import { WithdrawalForm } from '@/components/dashboard/withdrawal-form'
-import { Notebook } from '@/components/dashboard/notebook/notebook'
-import { Memories } from '@/components/dashboard/memories/memories'
 import { PinGate } from '@/components/dashboard/pin-gate'
+// Code-split heavy sections: only downloaded when opened (faster first load)
+const sectionLoading = () => (
+  <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 py-6" aria-label="Loading">
+    {[...Array(6)].map((_, i) => (
+      <div key={i} className="aspect-square rounded-3xl love-skeleton" />
+    ))}
+  </div>
+)
+const Notebook = dynamic(() => import('@/components/dashboard/notebook/notebook').then(m => m.Notebook), { loading: sectionLoading })
+const Memories = dynamic(() => import('@/components/dashboard/memories/memories').then(m => m.Memories), { loading: sectionLoading })
+const CodePage = dynamic(() => import('@/components/dashboard/code/code-page').then(m => m.CodePage), { loading: sectionLoading })
+const ContactBook = dynamic(() => import('@/components/dashboard/contacts/contact-book').then(m => m.ContactBook), { loading: sectionLoading })
+const PromiseManager = dynamic(() => import('@/components/dashboard/promises/promises-manager').then(m => m.PromiseManager), { loading: sectionLoading })
+const PrioDakManager = dynamic(() => import('@/components/prio-dak-manager').then(m => m.PrioDakManager), { loading: sectionLoading })
+const ChatRoom = dynamic(() => import('@/components/dashboard/chat/chat-room').then(m => m.ChatRoom), { loading: sectionLoading })
+const PinMeManager = dynamic(() => import('@/components/dashboard/pinme/pin-me-manager').then(m => m.PinMeManager), { loading: sectionLoading })
+
 import { IdentityGate } from '@/components/dashboard/identity/identity-gate'
-import { CodePage } from '@/components/dashboard/code/code-page'
-import { ContactBook } from '@/components/dashboard/contacts/contact-book'
-import { PromiseManager } from '@/components/dashboard/promises/promises-manager'
-import { PrioDakManager } from '@/components/prio-dak-manager'
-import { ChatRoom } from '@/components/dashboard/chat/chat-room'
-import { PinMeManager } from '@/components/dashboard/pinme/pin-me-manager'
 import { AppIcon } from '@/components/dashboard/ui/app-icon'
 import { PageHeader } from '@/components/dashboard/ui/page-header'
 import {
@@ -342,17 +352,17 @@ export default function Home() {
   // 1. Not Authenticated -> Login Form
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center relative overflow-hidden">
+      <div className="min-h-screen love-login-bg flex flex-col items-center justify-center relative overflow-hidden">
         {/* Abstract Professional Background Shapes */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className="absolute -top-[20%] -right-[10%] w-[60%] h-[60%] rounded-full bg-blue-100/50 blur-3xl" />
-          <div className="absolute -bottom-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-indigo-100/50 blur-3xl" />
+          <div className="absolute -top-[20%] -right-[10%] w-[60%] h-[60%] rounded-full bg-pink-300/40 blur-3xl love-blob" />
+          <div className="absolute -bottom-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-rose-300/40 blur-3xl love-blob love-blob-delay" />
         </div>
 
         <LoginForm onLogin={handleLogin} isLoading={isLoading} />
 
-        <footer className="absolute bottom-4 text-center text-slate-400 text-xs">
-           © {new Date().getFullYear()} Hashi Bank. Secure. Reliable.
+        <footer className="absolute bottom-4 text-center text-pink-400/80 text-xs">
+           © {new Date().getFullYear()} Hashi Bank — ভালোবাসা জমা রাখার ব্যাংক 💗
         </footer>
       </div>
     )

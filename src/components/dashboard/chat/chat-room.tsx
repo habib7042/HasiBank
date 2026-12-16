@@ -235,7 +235,7 @@ export function ChatRoom({ currentUser }: ChatRoomProps) {
       {selectedImage && (
         <div className="absolute bottom-[72px] left-4 bg-white/95 p-2 rounded-xl shadow-lg border border-pink-200 z-20">
            <div className="relative">
-             <img src={selectedImage} alt="Preview" className="h-20 w-20 object-cover rounded-lg border border-pink-100" />
+             <img src={selectedImage} alt="Preview" decoding="async" className="h-20 w-20 object-cover rounded-lg border border-pink-100" />
              <button
                onClick={() => setSelectedImage(null)}
                className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 shadow-sm hover:scale-110 transition-transform"

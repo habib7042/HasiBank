@@ -198,19 +198,10 @@
 .heart:nth-child(7) { top: 100%; left: 90%; animation-duration: 13s; animation-delay: 2s; transform: scale(0.4) rotate(45deg); }
 
 @keyframes float {
-  0% {
-    top: 100%;
-    transform: translateX(0) rotate(45deg) scale(var(--scale));
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.8;
-  }
-  100% {
-    top: -10%;
-    transform: translateX(100px) rotate(45deg) scale(var(--scale));
-    opacity: 0;
-  }
+  /* transform-only (GPU) instead of animating top (layout thrash) */
+  0% { transform: translate3d(0, 0, 0) rotate(45deg) scale(var(--scale, 0.7)); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translate3d(60px, -115vh, 0) rotate(45deg) scale(var(--scale, 0.7)); opacity: 0; }
 }
 
 /* Telegram-style Floating Emoji Animation */
@@ -241,4 +232,56 @@
 
 .animate-float-up-sway {
   animation: float-up-sway 2s ease-out forwards;
+}
+
+
+/* ===== Love-optimized design system (2026-12) ===== */
+.love-background {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(251,207,232,.85), transparent 60%),
+    radial-gradient(55% 45% at 85% 15%, rgba(254,205,211,.8), transparent 60%),
+    radial-gradient(70% 60% at 50% 100%, rgba(249,168,212,.55), transparent 65%),
+    linear-gradient(160deg, #fff1f7 0%, #ffe4ef 45%, #ffd6e8 100%);
+}
+.dark .love-background {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(131,24,67,.55), transparent 60%),
+    radial-gradient(55% 45% at 85% 15%, rgba(136,19,55,.5), transparent 60%),
+    linear-gradient(160deg, #2a0616 0%, #3d0a20 50%, #500724 100%);
+}
+.heart { will-change: transform, opacity; pointer-events: none; }
+.love-glass {
+  background: linear-gradient(150deg, rgba(255,255,255,.82), rgba(255,240,246,.62));
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 10px 30px -12px rgba(219,39,119,.25), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.dark .love-glass {
+  background: linear-gradient(150deg, rgba(80,7,36,.72), rgba(56,7,26,.6));
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.love-login-bg {
+  background:
+    radial-gradient(60% 50% at 20% 15%, rgba(251,207,232,.9), transparent 60%),
+    radial-gradient(55% 45% at 85% 85%, rgba(254,205,211,.85), transparent 60%),
+    linear-gradient(160deg, #fff5f9, #ffe4ef 55%, #ffd0e4);
+}
+@keyframes love-blob { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(24px,-18px,0) scale(1.08); } }
+.love-blob { animation: love-blob 12s ease-in-out infinite; will-change: transform; }
+.love-blob-delay { animation-delay: -6s; }
+@keyframes love-fade-up { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.love-fade-up { animation: love-fade-up .55s cubic-bezier(.22,.9,.3,1) both; }
+@keyframes love-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.love-skeleton {
+  background: linear-gradient(100deg, #fce7f3 40%, #fff5f9 50%, #fce7f3 60%);
+  background-size: 200% 100%;
+  animation: love-shimmer 1.4s linear infinite;
+}
+.dark .love-skeleton { background: linear-gradient(100deg, #500724 40%, #831843 50%, #500724 60%); background-size: 200% 100%; }
+.content-auto { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+::selection { background: rgba(236,72,153,.28); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  .heart, .love-blob, .love-fade-up, .love-skeleton, .animate-float-up-sway { animation: none !important; }
+  html { scroll-behavior: auto; }
 }

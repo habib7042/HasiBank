@@ -152,6 +152,8 @@ export function MemoryCard({ memory, currentUser, onCommentAdded }: MemoryCardPr
       <div className="aspect-square relative overflow-hidden bg-gray-100 group-hover:shadow-inner">
         <img
           src={displayImages[currentImageIndex]}
+            decoding="async"
+            draggable={false}
           alt={memory.description}
           className="object-cover w-full h-full transition-transform duration-500"
         />

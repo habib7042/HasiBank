@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     maximumScale: 1,
     userScalable: false,
   },
-  themeColor: "#ffffff",
+  themeColor: "#ec4899",
   other: {
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "default",
@@ -66,7 +66,7 @@ export default function RootLayout({
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/apple-icon-180x180.png" />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#ec4899" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="HASHI BANK" />
@@ -115,7 +115,7 @@ export default function RootLayout({
                     position: fixed;
                     bottom: 20px;
                     right: 20px;
-                    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+                    background: linear-gradient(135deg, #ec4899, #f43f5e);
                     color: white;
                     padding: 12px 20px;
                     border-radius: 12px;

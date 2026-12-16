@@ -40,7 +40,7 @@ export function MemoryGallery({ memories, onMemoryClick }: MemoryGalleryProps) {
 
   return (
     <div className="grid gap-4 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {memories.map((memory) => {
+      {memories.map((memory, index) => {
         // Display first available image
         const displayImage = memory.images?.[0]?.url || memory.imageUrl || '/placeholder.png'
 
@@ -48,12 +48,16 @@ export function MemoryGallery({ memories, onMemoryClick }: MemoryGalleryProps) {
           <Card
             key={memory.id}
             onClick={() => onMemoryClick(memory)}
-            className="overflow-hidden border-2 border-pink-100 bg-white/70 backdrop-blur-md hover:shadow-xl hover:shadow-pink-100 transition-all duration-300 group cursor-pointer h-full flex flex-col hover:scale-[1.03] rounded-2xl"
+            className="overflow-hidden border border-pink-100/80 love-glass hover:shadow-xl hover:shadow-pink-200/60 transition-all duration-300 group cursor-pointer h-full flex flex-col hover:-translate-y-1 rounded-3xl love-fade-up content-auto" style={{ animationDelay: `${Math.min(index, 11) * 45}ms` }}
           >
-            <div className="aspect-square relative overflow-hidden bg-pink-50">
+            <div className="aspect-square relative overflow-hidden love-skeleton">
               <img
                 src={displayImage}
                 alt={memory.description}
+                loading={index < 4 ? 'eager' : 'lazy'}
+                fetchPriority={index < 2 ? 'high' : 'auto'}
+                decoding="async"
+                draggable={false}
                 className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
               />
 

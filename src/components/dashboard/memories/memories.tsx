@@ -69,6 +69,8 @@ export function Memories({ currentUser, users }: MemoriesProps) {
       return await response.json()
     },
     placeholderData: (previousData) => previousData, // Keep data while fetching new
+    staleTime: 10 * 60 * 1000, // images are heavy base64 payloads; avoid refetching
+    gcTime: 30 * 60 * 1000,
   })
 
   const memories: Memory[] = data?.memories || []
@@ -157,8 +159,16 @@ export function Memories({ currentUser, users }: MemoriesProps) {
       />
 
       {isLoading && page === 1 ? (
-        <div className="flex justify-center py-12">
-          <Loader2 className="h-8 w-8 text-pink-500 animate-spin" />
+        <div className="grid gap-4 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="Loading memories">
+          {[...Array(8)].map((_, i) => (
+            <div key={i} className="rounded-3xl overflow-hidden love-glass">
+              <div className="aspect-square love-skeleton" />
+              <div className="p-3 space-y-2">
+                <div className="h-3 rounded-full love-skeleton" />
+                <div className="h-3 w-2/3 rounded-full love-skeleton" />
+              </div>
+            </div>
+          ))}
         </div>
       ) : (
         <>

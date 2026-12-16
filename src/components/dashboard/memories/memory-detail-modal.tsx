@@ -253,6 +253,8 @@ export function MemoryDetailModal({
         >
           <img
             src={displayImages[currentImageIndex]}
+            decoding="async"
+            draggable={false}
             alt={memory.description}
             className="object-contain max-h-full max-w-full"
           />

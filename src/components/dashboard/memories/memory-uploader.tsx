@@ -41,8 +41,10 @@ export function MemoryUploader({ users, onUploadComplete, currentUser }: MemoryU
       const newImages: string[] = []
 
       const options = {
-        maxSizeMB: 0.6, // 600KB target
-        maxWidthOrHeight: 1920,
+        maxSizeMB: 0.35, // 350KB target — much faster Memories loading
+        maxWidthOrHeight: 1600,
+        fileType: 'image/webp',
+        initialQuality: 0.82,
         useWebWorker: true,
       }
 
